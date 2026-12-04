@@ -1,0 +1,113 @@
+1. dataset
+2. forward benchmark
+  forward: raw seed 0 done
+  forward: raw seed 1 done
+  forward: raw seed 2 done
+  forward: raw seed 3 done
+  forward: raw seed 4 done
+  forward: physics-informed seed 0 done
+  forward: physics-informed seed 1 done
+  forward: physics-informed seed 2 done
+  forward: physics-informed seed 3 done
+  forward: physics-informed seed 4 done
+3. multi-output
+4. learning curve
+5. importance
+6. measured validation
+7. inverse design
+  inverse target 0
+  inverse target 50
+  inverse target 100
+8. 5G case study
+9. figures
+            features                      model  MAE_mean  MAE_std  RMSE_mean  MAPE_mean  MAPE_std  R2_mean    fit_s  pred_ms
+0   physics-informed  Gaussian process (n=1500)    0.0012   0.0001     0.0031     0.0265    0.0018   1.0000  29.2838   0.0118
+1   physics-informed          Gradient boosting    0.0181   0.0018     0.0555     0.4093    0.0220   0.9993   0.8657   0.0202
+2   physics-informed          Linear regression    0.0235   0.0014     0.0462     0.5789    0.0218   0.9995   0.0019   0.0003
+3   physics-informed             MLP (64-64-64)    0.0362   0.0004     0.0582     1.1712    0.0235   0.9992   0.2998   0.0010
+4   physics-informed   Polynomial ridge (deg 3)    0.0009   0.0000     0.0017     0.0217    0.0009   1.0000   0.0112   0.0012
+5   physics-informed              Random forest    0.0253   0.0004     0.0539     0.6140    0.0092   0.9993   1.8973   0.0639
+6   physics-informed                  SVR (RBF)    0.0029   0.0005     0.0123     0.0696    0.0047   1.0000   2.2066   0.0191
+7   physics-informed                 k-NN (k=5)    0.0817   0.0024     0.1342     2.6205    0.0644   0.9957   0.0032   0.0059
+8                raw  Gaussian process (n=1500)    0.0020   0.0001     0.0049     0.0444    0.0020   1.0000   9.2262   0.0097
+9                raw          Gradient boosting    0.0351   0.0026     0.0757     0.8773    0.0348   0.9986   0.7785   0.0190
+10               raw          Linear regression    0.3978   0.0062     0.7109    10.9946    0.1729   0.8791   0.0016   0.0003
+11               raw             MLP (64-64-64)    0.0387   0.0031     0.0748     1.0782    0.0556   0.9987   0.4264   0.0010
+12               raw   Polynomial ridge (deg 3)    0.0505   0.0024     0.1007     1.3418    0.0299   0.9976   0.0029   0.0006
+13               raw              Random forest    0.0513   0.0034     0.1089     1.2490    0.0521   0.9972   1.0919   0.0660
+14               raw                  SVR (RBF)    0.0060   0.0006     0.0205     0.1218    0.0084   0.9999   7.2204   0.0314
+15               raw                 k-NN (k=5)    0.1429   0.0040     0.2896     3.6610    0.0582   0.9799   0.0021   0.0032
+                                method  f_err_mean  f_err_median  f_err_p95  bw_err_mean  bw_err_median  bw_err_p95
+0           Classical design equations      0.0000        0.0000     0.0000      23.8606        23.0609     56.6225
+1                   Direct inverse MLP      1.3350        1.1515     3.1266       2.6033         2.0294      7.0254
+2  Inverse MLP + surrogate-assisted DE      0.4753        0.3306     1.5218       4.7585         3.0120     16.2460
+               substrate    er   h_mm                 method    W_mm    L_mm  f_TL_GHz  f_hybrid_corrected_GHz  BW_target_pct  BW_pct  BW_MHz  Rin_edge_ohm  inset_y0_mm
+0                   FR-4  4.40  1.600              Classical  26.064  19.973     3.500                   3.400          1.856   1.614  56.488       320.111        7.403
+1                   FR-4  4.40  1.600  AI (inverse MLP + DE)  31.819  19.882     3.491                   3.391          1.856   1.974  68.922       221.695        6.809
+2         Rogers RO4003C  3.55  1.524              Classical  28.394  22.239     3.500                   3.410          1.993   1.733  60.653       287.115        8.072
+3         Rogers RO4003C  3.55  1.524  AI (inverse MLP + DE)  31.797  22.037     3.518                   3.427          1.993   1.968  69.248       230.624        7.621
+4  Rogers RT/duroid 5880  2.20  1.575              Classical  33.858  28.036     3.500                   3.421          2.387   2.076  72.646       242.651        9.813
+5  Rogers RT/duroid 5880  2.20  1.575  AI (inverse MLP + DE)  40.463  27.974     3.495                   3.416          2.387   2.482  86.746       177.662        9.008
+{
+ "physics_time_per_design_ms": 0.03938213520000317,
+ "dataset": {
+  "n": 5000,
+  "f_GHz": [
+   1.0038241475021357,
+   11.915130130339934
+  ],
+  "BW_pct": [
+   0.07043102609007762,
+   12.940340191013297
+  ],
+  "Rin": [
+   105.96198095525804,
+   1630.822994710846
+  ]
+ },
+ "multi_output": {
+  "f": {
+   "MAE": 0.018256345457855688,
+   "RMSE": 0.05896836410065088,
+   "MAPE": 0.40689594376502786,
+   "R2": 0.9991479501809354
+  },
+  "BW": {
+   "MAE": 0.05797355784999078,
+   "RMSE": 0.13977499645649966,
+   "MAPE": 3.6830245215809616,
+   "R2": 0.9902578610902313
+  },
+  "Rin": {
+   "MAE": 16.783614906635144,
+   "RMSE": 28.703873869635885,
+   "MAPE": 3.4171644177609983,
+   "R2": 0.9881822623354746
+  }
+ },
+ "measured_validation": {
+  "TL model only (Balanis/Hammerstad)": {
+   "MAE": 0.47626137273525776,
+   "RMSE": 0.6834039954573918,
+   "MAPE": 7.61336369515208,
+   "R2": 0.9214498532249991
+  },
+  "Hybrid: TL x linear(h/lambda_d)": {
+   "MAE": 0.25122852162777326,
+   "RMSE": 0.4162779229486634,
+   "MAPE": 3.773612199946793,
+   "R2": 0.9708553575499559
+  },
+  "Hybrid: TL x GP(h/lambda_d, W/L, er)": {
+   "MAE": 0.2860213493307065,
+   "RMSE": 0.4666520116472889,
+   "MAPE": 4.855125488078502,
+   "R2": 0.9633749472831448
+  }
+ },
+ "linear_correction": {
+  "intercept": 0.991828302995214,
+  "slope": -0.5236819853004573
+ },
+ "runtime_s": 339.590784675
+}
