@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite the article."
+title: "Physics-Informed Machine Learning for Rapid Design of Sub-6 GHz 5G Patch Antennas"
+authors:
+  - family-names: Omer
+    given-names: Shokhan Ali
+    affiliation: "Dukan Technical Institute, Sulaimani Polytechnic University"
+version: 1.0.0
+date-released: 2026-12-04
+license: MIT
+repository-code: "https://github.com/shokhan-ali/ai-5g-patch-antenna-design"
